@@ -16,7 +16,7 @@ Example:
 `docker run -d --restart unless-stopped postgres`
 
 ***
-**Note**:
+**Note**:  
 **Avoid Manual Restarts**: Once a restart policy is set, **let Docker handle restarting the containers**. Manually starting or stopping them could override the policy's behavior.  
-Transient Failures: The on-failure policy is particularly useful for services that might experience occasional errors (such as network timeouts). If the service is expected to recover automatically, this policy helps avoid manual intervention.  
-Service Restarts: always and unless-stopped are good choices for long-running services that you want to ensure are always up, even after Docker daemon restarts.
+**Transient Failures**: The on-failure policy is particularly useful for services that might experience occasional errors (such as network timeouts). If the service is expected to recover automatically, this policy helps avoid manual intervention.    
+**Service Restarts**: always and unless-stopped are good choices for long-running services that you want to ensure are always up, even after Docker daemon restarts.
