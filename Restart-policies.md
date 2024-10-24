@@ -20,3 +20,7 @@ Example:
 **Avoid Manual Restarts**: Once a restart policy is set, **let Docker handle restarting the containers**. Manually starting or stopping them could override the policy's behavior.  
 **Transient Failures**: The on-failure policy is particularly useful for services that might experience occasional errors (such as network timeouts). If the service is expected to recover automatically, this policy helps avoid manual intervention.    
 **Service Restarts**: always and unless-stopped are good choices for long-running services that you want to ensure are always up, even after Docker daemon restarts.
+
+***
+**Real-world scenario**:
+you want a **Redis** server to **run** as a **container** that **automatically** restarts **unless** you **intentionally** stop it.
