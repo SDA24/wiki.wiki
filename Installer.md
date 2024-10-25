@@ -22,3 +22,9 @@ Set up docker's repository.
   `$(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \`
   `sudo tee /etc/apt/sources.list.d/docker.list > /dev/null`
 `sudo apt-get update`
+
+To install the **latest version**, run:
+
+`sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`
+
+You have **now** **successfully installed** and **started Docker Engine**.
