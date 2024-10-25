@@ -28,3 +28,20 @@ To install the **latest version**, run:
 `sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`
 
 You have **now** **successfully installed** and **started Docker Engine**.
+
+
+***
+
+# Uninstall:
+The **Docker Engine, CLI, containerd, and Docker Compose** packages:
+
+
+`sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras`  
+
+Images, containers, volumes, or custom configuration files on your host **aren't automatically removed**. To delete all **images, containers,** and **volumes**:
+
+
+`sudo rm -rf /var/lib/docker`
+`sudo rm -rf /var/lib/containerd`  
+
+You have to delete any edited configuration files manually.
