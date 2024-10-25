@@ -2,4 +2,4 @@
 
 ***
 
-* [Install](https://github.com/SDA24/wiki/wiki/installer)
+* [Installer](https://github.com/SDA24/wiki/wiki/installer)
