@@ -31,6 +31,49 @@ You have **now** **successfully installed** and **started Docker Engine**.
 
 
 ***
+# Post-installation:
+To **automatically** **start** **Docker** and **containerd** on **boot** for other Linux distributions using **systemd**, run the following commands:
+
+`sudo systemctl enable docker.service`
+`sudo systemctl enable containerd.service`  
+
+
+
+**Log rotation:**
+By default, Docker captures the standard output (and standard error) of all your containers, and writes them in files using the JSON format.
+1. Docker Log File Path  
+The log files for Docker containers are typically stored in the following path:  
+
+`/var/lib/docker/containers/<container-id>/<container-id>-json.log`
+
+Each container has its own log file in this directory. Replace <container-id> with the specific ID of the container.  
+
+2. Path and Opening daemon.json
+The daemon.json file is used to configure Docker settings and is usually located here:   
+`/etc/docker/daemon.json`
+To edit this file using Vim, you can use the following command:
+`sudo vim /etc/docker/daemon.json`  
+
+3. Configuring Log Rotation in daemon.json
+To set up log rotation, you can add the configuration below to the daemon.json file. If the file doesn’t exist, create it first, then add the following content:  
+
+`{`
+  `"log-driver": "json-file",`
+  `"log-opts": {`
+    `"max-size": "10m",`
+    `"max-file": "3"`
+  `}`
+`}`
+
+* max-size: Specifies the maximum size for each log file. In this example, each log file will be up to 10 MB.
+* max-file: Specifies the maximum number of log files to retain. Here, Docker will keep a maximum of 3 log files, deleting older ones as necessary.
+
+4. Restarting the Docker Service
+After making changes to daemon.json, restart the Docker service to apply the settings:
+
+`sudo systemctl restart docker`
+
+***
 
 # Uninstall:
 The **Docker Engine, CLI, containerd, and Docker Compose** packages:
