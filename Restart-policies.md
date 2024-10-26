@@ -23,4 +23,22 @@ Example:
 
 ***
 **Real-world scenario**:
-you want a **Redis** server to **run** as a **container** that **automatically** restarts **unless** you **intentionally** stop it.
+you want a **Redis** server to **run** as a **container** that **automatically** restarts **unless** you **intentionally** stop it.  
+
+`docker run -d --name myredis --restart unless-stopped redis`  
+
+**Manually stop** the container:
+The container will now stay stopped, even if Docker restarts.
+
+Restart Docker:  
+`sudo systemctl restart docker`
+
+After Docker restarts, any containers with the unless-stopped policy will start again, **unless** you **stopped them manually** (like in the previous step).  
+
+**Change Restart Policy on a Running Container**:
+If you have a running container and realize you need to adjust its restart policy, you can do so **without stopping the container**.
+
+`docker update --restart unless-stopped <container_name_or_id>`
+
+**Note**:
+Container Must Start Successfully: **Restart policies only take effect after a container has started and run successfully for at least 10 seconds**. This is to prevent restart loops caused by containers that cannot start due to issues like configuration errors.
